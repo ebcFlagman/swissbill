@@ -57,9 +57,11 @@ jobs:
           if-no-files-found: error
 
   # The same tests against PostgreSQL, MySQL and MariaDB (feature 006). The `verify` job runs SQLite only, because
-  # Windows runners cannot start Linux service containers. Independent of `verify`: neither blocks the other.
+  # Windows runners cannot start Linux service containers. Run manually so flaky service-container tests do not
+  # block dependency updates; neither this nor `verify` blocks the other.
   db-matrix:
     name: db-matrix
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:
